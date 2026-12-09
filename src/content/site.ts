@@ -79,10 +79,19 @@ export const site = {
       body: "The industry structure creates clear accountability and specialization — every role has a defined owner, and there is nowhere to hide.",
     },
   ],
-  // All research, initiations and notes together. Initiation order drives the /research grid and the homepage
-  // carousel (which shows initiations only) — Paycom is first as the front-facing pitch. Notes are grouped under
-  // their initiation by matching `ticker`. Each entry gets its own in-app reader at /research/<slug>.
+  // All research, initiations and notes together. Reports join to companies by `ticker`; company order and
+  // which companies are featured on the homepage are set in `coverage` below, not here.
   publications: [
+    {
+      title: "Initiating Coverage: Satellogic",
+      issue: "Q4 2026",
+      cover: "/satellogic-cover.jpg" as string | null,
+      slug: "satellogic-q4-2026",
+      pdf: "/Satellogic-Final.pdf",
+      kind: "initiation",
+      ticker: "SATL",
+      publishedAt: "2026-10-08",
+    },
     {
       title: "Initiating Coverage: Paycom Software",
       issue: "Summer 2026",
@@ -142,14 +151,23 @@ export const notes = site.publications.filter((p) => p.kind === "note").toSorted
 
 export const notesForTicker = (ticker: string) => notes.filter((p) => p.ticker === ticker);
 
+type CoverageEntry = {
+  ticker: string;
+  name: string;
+  slug: string;
+  // Shown in the homepage Featured carousel. Everything still appears on /research regardless.
+  featured: boolean;
+};
+
 // Companies under coverage. Array order drives the /research grid and the homepage carousel.
 // A publication whose ticker is missing here won't surface on the site — add the company first.
 // Phase 2 (per Braden): add a `sector` field here and group the /research grid by it.
-export const coverage = [
-  { ticker: "PAYC", name: "Paycom Software", slug: "paycom-software" },
-  { ticker: "DLO", name: "dLocal Limited", slug: "dlocal-limited" },
-  { ticker: "INDB", name: "Independent Bank Corp", slug: "independent-bank-corp" },
-  { ticker: "DRH", name: "DiamondRock Hospitality", slug: "diamondrock-hospitality" },
+export const coverage: CoverageEntry[] = [
+  { ticker: "SATL", name: "Satellogic", slug: "satellogic", featured: true },
+  { ticker: "PAYC", name: "Paycom Software", slug: "paycom-software", featured: false },
+  { ticker: "DLO", name: "dLocal Limited", slug: "dlocal-limited", featured: false },
+  { ticker: "INDB", name: "Independent Bank Corp", slug: "independent-bank-corp", featured: false },
+  { ticker: "DRH", name: "DiamondRock Hospitality", slug: "diamondrock-hospitality", featured: false },
 ];
 
 // Every report on a company, current view first: notes newest-first, then the initiation underneath.
@@ -166,3 +184,5 @@ export const coveredCompanies = coverage.map((company) => {
 });
 
 export const companyBySlug = (slug: string) => coveredCompanies.find((c) => c.slug === slug);
+
+export const featuredCompanies = coveredCompanies.filter((c) => c.featured);

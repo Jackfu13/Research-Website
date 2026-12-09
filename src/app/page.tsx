@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/Button";
 import { FeaturedPublicationCarousel } from "@/components/FeaturedPublicationCarousel";
-import { coveredCompanies, site } from "@/content/site";
+import { featuredCompanies, site } from "@/content/site";
 
 export default function Home() {
   return (
@@ -40,7 +40,7 @@ export default function Home() {
           </div>
 
           {/* Right: featured publication carousel */}
-          <FeaturedPublicationCarousel publications={coveredCompanies} />
+          <FeaturedPublicationCarousel publications={featuredCompanies} />
         </div>
       </section>
 
