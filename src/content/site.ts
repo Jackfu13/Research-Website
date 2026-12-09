@@ -83,6 +83,26 @@ export const site = {
   // which companies are featured on the homepage are set in `coverage` below, not here.
   publications: [
     {
+      title: "Initiating Coverage: Ducommun",
+      issue: "Q4 2026",
+      cover: "/ducommun-cover.jpg" as string | null,
+      slug: "ducommun-q4-2026",
+      pdf: "/Ducommun-Final.pdf",
+      kind: "initiation",
+      ticker: "DCO",
+      publishedAt: "2026-11-17",
+    },
+    {
+      title: "Initiating Coverage: AECOM",
+      issue: "Q4 2026",
+      cover: "/aecom-cover.jpg" as string | null,
+      slug: "aecom-q4-2026",
+      pdf: "/AECOM-Final.pdf",
+      kind: "initiation",
+      ticker: "ACM",
+      publishedAt: "2026-11-12",
+    },
+    {
       title: "Initiating Coverage: Satellogic",
       issue: "Q4 2026",
       cover: "/satellogic-cover.jpg" as string | null,
@@ -163,6 +183,8 @@ type CoverageEntry = {
 // A publication whose ticker is missing here won't surface on the site — add the company first.
 // Phase 2 (per Braden): add a `sector` field here and group the /research grid by it.
 export const coverage: CoverageEntry[] = [
+  { ticker: "DCO", name: "Ducommun", slug: "ducommun", featured: true },
+  { ticker: "ACM", name: "AECOM", slug: "aecom", featured: true },
   { ticker: "SATL", name: "Satellogic", slug: "satellogic", featured: true },
   { ticker: "PAYC", name: "Paycom Software", slug: "paycom-software", featured: false },
   { ticker: "DLO", name: "dLocal Limited", slug: "dlocal-limited", featured: false },
