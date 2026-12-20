@@ -83,6 +83,16 @@ export const site = {
   // which companies are featured on the homepage are set in `coverage` below, not here.
   publications: [
     {
+      title: "Initiating Coverage: Stereotaxis",
+      issue: "Q4 2026",
+      cover: "/stereotaxis-cover.jpg" as string | null,
+      slug: "stereotaxis-q4-2026",
+      pdf: "/Stereotaxis-Final.pdf",
+      kind: "initiation",
+      ticker: "STXS",
+      publishedAt: "2026-12-11",
+    },
+    {
       title: "Initiating Coverage: Ducommun",
       issue: "Q4 2026",
       cover: "/ducommun-cover.jpg" as string | null,
@@ -183,6 +193,7 @@ type CoverageEntry = {
 // A publication whose ticker is missing here won't surface on the site — add the company first.
 // Phase 2 (per Braden): add a `sector` field here and group the /research grid by it.
 export const coverage: CoverageEntry[] = [
+  { ticker: "STXS", name: "Stereotaxis", slug: "stereotaxis", featured: true },
   { ticker: "DCO", name: "Ducommun", slug: "ducommun", featured: true },
   { ticker: "ACM", name: "AECOM", slug: "aecom", featured: true },
   { ticker: "SATL", name: "Satellogic", slug: "satellogic", featured: true },
